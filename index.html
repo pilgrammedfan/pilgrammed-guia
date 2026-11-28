@@ -3,456 +3,519 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pilgrammed Guia - Tudo Sobre o Jogo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <title>Pilgrammed - O Tomo Perdido</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=MedievalSharp&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth; /* Rolagem suave ao clicar nos links */
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        
         body {
-            font-family: 'Roboto', sans-serif;
-            background-color: #0d0d12;
-            background-image: radial-gradient(circle at 20% 50%, #1a1a2e 0%, #0d0d12 70%);
-            color: #e0e0e0;
-            line-height: 1.6;
-            min-height: 100vh;
-            padding-top: 80px; /* Espaço para o menu fixo */
+            background-color: #2b1d14;
+            background-image: 
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.1) 0px, rgba(0,0,0,0.1) 2px, transparent 2px, transparent 4px),
+                radial-gradient(circle at 50% 50%, #4a3625 0%, #1a110a 100%);
+            font-family: 'MedievalSharp', cursive;
+            color: #3d2b1f;
+            padding-top: 110px;
+            line-height: 1.8;
         }
 
-        /* Cabeçalho */
-        header {
-            text-align: center;
-            padding: 2rem 1rem 2rem;
-            background: linear-gradient(180deg, rgba(13,13,18,0.9) 0%, rgba(13,13,18,0) 100%);
-        }
-
-        h1 {
-            font-family: 'Cinzel', serif;
-            font-size: 3rem;
-            color: #d4af37;
-            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.2);
-            animation: pulseGlow 3s ease-in-out infinite;
-            letter-spacing: 2px;
-        }
-
-        @keyframes pulseGlow {
-            0%, 100% { text-shadow: 0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.2); }
-            50% { text-shadow: 0 0 30px rgba(212, 175, 55, 0.8), 0 0 60px rgba(212, 175, 55, 0.4); }
-        }
-
-        .subtitle {
-            color: #888;
-            font-size: 1.1rem;
-            margin-top: 0.5rem;
-            font-style: italic;
-        }
-
-        /* Navegação Fixa */
+        /* --- MENU FIXO --- */
         nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
+            position: fixed; top: 0; left: 0; width: 100%;
+            background: #1a110a;
+            border-bottom: 4px solid #8b5a2b;
             z-index: 1000;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            padding: 1rem;
-            background: rgba(20, 20, 30, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 4px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.8);
         }
-
+        
         nav a {
-            font-family: 'Cinzel', serif;
-            text-decoration: none;
-            color: #aaa;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 0.6rem 1.5rem;
-            transition: all 0.3s ease;
-            font-size: 0.95rem;
-            letter-spacing: 1px;
-            border-radius: 4px;
-        }
-
-        nav a:hover {
-            color: #d4af37;
-            border-color: #d4af37;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-            transform: translateY(-2px);
-        }
-
-        /* Conteúdo principal */
-        main {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 2rem 1.5rem 4rem;
-        }
-
-        /* Seções (funcionam como as antigas abas) */
-        section {
-            animation: fadeInUp 0.6s ease;
-            margin-bottom: 2rem;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Cards */
-        .card {
-            background: linear-gradient(135deg, rgba(25, 25, 40, 0.9), rgba(15, 15, 25, 0.95));
-            border: 1px solid rgba(212, 175, 55, 0.15);
-            border-radius: 12px;
-            padding: 1.8rem;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 3px;
-            height: 100%;
-            background: linear-gradient(180deg, #d4af37, transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .card:hover::before {
-            opacity: 1;
-        }
-
-        .card:hover {
-            border-color: rgba(212, 175, 55, 0.4);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 20px rgba(212, 175, 55, 0.1);
-            transform: translateY(-3px);
-        }
-
-        .card h2 {
-            font-family: 'Cinzel', serif;
-            color: #d4af37;
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            padding-bottom: 0.5rem;
-        }
-
-        .card h3 {
-            font-family: 'Cinzel', serif;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
             color: #c9a227;
-            font-size: 1.2rem;
-            margin: 1.2rem 0 0.6rem;
+            text-decoration: none;
+            padding: 8px 10px;
+            background: #2b1d14;
+            border: 2px solid #4a3625;
+            transition: 0.2s;
         }
+        nav a:hover { background: #4a3625; color: #fff; border-color: #c9a227; }
 
-        .card p {
-            color: #bbb;
-            margin-bottom: 0.8rem;
-        }
-
-        .card ul {
-            list-style: none;
-            padding-left: 0;
-        }
-
-        .card ul li {
-            padding: 0.4rem 0 0.4rem 1.5rem;
+        /* --- LIVRO --- */
+        .book-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: #f4e4c1;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(200, 170, 130, 0.2) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(150, 120, 80, 0.2) 0%, transparent 20%);
+            border: 10px solid #3e2723;
+            border-radius: 5px;
+            padding: 30px 20px;
+            box-shadow: inset 0 0 40px rgba(0,0,0,0.3), 0 0 30px rgba(0,0,0,0.9);
             position: relative;
-            color: #ccc;
+        }
+        
+        .book-container::before {
+            content: '';
+            position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 4px; height: 100%;
+            background: linear-gradient(to bottom, transparent, #8b5a2b, transparent);
+            opacity: 0.3; pointer-events: none;
         }
 
-        .card ul li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            color: #d4af37;
+        h1, h2, h3 {
+            font-family: 'Press Start 2P', cursive;
+            color: #3e2723;
+            text-shadow: 2px 2px 0px #c9a227;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        h1 { font-size: 18px; text-align: center; margin-bottom: 30px; }
+        h2 { font-size: 14px; border-bottom: 2px dashed #8b5a2b; padding-bottom: 10px; margin-top: 35px; }
+        h3 { font-size: 11px; color: #5d4037; margin-top: 25px; }
+
+        p, li { font-size: 16px; color: #3d2b1f; margin-bottom: 10px; }
+        ul { padding-left: 20px; list-style-type: square; }
+        
+        .highlight { background: #c9a227; color: #1a110a; padding: 0 4px; font-weight: bold; }
+        .warning { background: #e6d5b8; border-left: 5px solid #8b0000; padding: 10px; margin: 15px 0; font-size: 14px; }
+
+        /* --- ESPAÇO PARA IMAGENS --- */
+        .image-box {
+            width: 100%;
+            background: #d2b48c;
+            border: 3px dashed #8b5a2b;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            color: #5d4037;
+            text-align: center;
+            padding: 15px;
+            gap: 5px;
+        }
+        .image-box img {
+            max-width: 100%;
+            height: auto;
+            border: 3px solid #3e2723;
         }
 
-        /* Destaque */
-        .highlight {
-            color: #d4af37;
-            font-weight: 700;
-        }
-
-        .warning {
-            background: rgba(200, 50, 50, 0.15);
-            border-left: 3px solid #c83232;
-            padding: 1rem 1.2rem;
-            border-radius: 6px;
-            margin: 1rem 0;
-        }
-
-        .warning strong {
-            color: #e05555;
-        }
-
-        /* Tabela */
+        /* --- TABELAS --- */
         table {
             width: 100%;
             border-collapse: collapse;
-            margin: 1rem 0;
-            font-size: 0.9rem;
-            display: block;
-            overflow-x: auto; /* Permite rolar a tabela no celular */
+            margin: 15px 0;
+            font-size: 14px;
+            background: #e6d5b8;
+            border: 2px solid #3e2723;
+        }
+        th { background: #3e2723; color: #f4e4c1; padding: 8px; font-family: 'Press Start 2P', cursive; font-size: 8px; text-align: left; }
+        td { border: 1px solid #8b5a2b; padding: 8px; }
+        tr:nth-child(even) { background: #d2b48c; }
+
+        /* --- BOTÃO DE LINK --- */
+        .btn-link {
+            display: inline-block;
+            background: #3e2723;
+            color: #c9a227;
+            padding: 4px 8px;
+            text-decoration: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            border: 2px solid #8b5a2b;
+            margin-top: 5px;
+        }
+        .btn-link:hover { background: #8b5a2b; color: #fff; }
+
+        /* --- GRADE DE BOSSES --- */
+        .boss-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .boss-card {
+            background: #d2b48c;
+            border: 3px solid #8b5a2b;
+            padding: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .boss-card img {
+            width: 100%;
+            height: 100px;
+            object-fit: contain;
+            border: 2px solid #3e2723;
+            margin-bottom: 5px;
+            background: #f4e4c1;
+        }
+        .boss-card span {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 8px;
+            color: #3e2723;
         }
 
-        th {
-            background: rgba(212, 175, 55, 0.15);
-            color: #d4af37;
-            font-family: 'Cinzel', serif;
-            padding: 0.7rem;
-            text-align: left;
-            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
-            white-space: nowrap;
-        }
-
-        td {
-            padding: 0.6rem 0.7rem;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-            color: #bbb;
-        }
-
-        tr:hover td {
-            background: rgba(212, 175, 55, 0.05);
-        }
-
-        /* Responsivo */
-        @media (max-width: 768px) {
-            h1 { font-size: 2rem; }
-            nav a { padding: 0.5rem 1rem; font-size: 0.8rem; }
-            .card { padding: 1.2rem; }
-            table { font-size: 0.8rem; }
-            th, td { padding: 0.4rem; }
+        @media (max-width: 600px) {
+            h1 { font-size: 12px; }
+            h2 { font-size: 11px; }
+            h3 { font-size: 9px; }
+            nav a { font-size: 7px; padding: 6px; }
+            .book-container { padding: 15px 10px; border-width: 5px; }
+            table { font-size: 12px; }
+            .boss-grid { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
 <body>
 
     <nav>
-        <a href="#inicio">🏠 Início</a>
-        <a href="#guildas">⚔️ Guildas</a>
-        <a href="#farm">📈 Farm & Nível</a>
-        <a href="#builds">🛡️ Builds</a>
-        <a href="#bosses">💀 Bosses</a>
+        <a href="#exp">EXP</a>
+        <a href="#mapa">MAPA</a>
+        <a href="#armas">ARMAS</a>
+        <a href="#bosses">BOSSES</a>
+        <a href="#guildas">GUILDAS</a>
+        <a href="#montarias">MONTARIAS</a>
     </nav>
 
-    <header id="inicio">
-        <h1>PILGRAMMED</h1>
-        <p class="subtitle">O Guia Completo do Mundo de Ex Machina</p>
-    </header>
+    <div class="book-container">
+        <h1>PILGRAMMED: O TOMO PERDIDO</h1>
+        <p style="text-align:center; font-style:italic;">Um guia antigo para sobreviver ao mundo de Ex Machina.</p>
 
-    <main>
-        <!-- INÍCIO -->
-        <section>
-            <div class="card">
-                <h2>Bem-vindo a Pilgrammed</h2>
-                <p><strong>Pilgrammed: Early Sunset / Ex Machina</strong> é um RPG de mundo aberto no Roblox desenvolvido pela Phexonia Studios. O jogo foi lançado em abril de 2021 e já ultrapassou <span class="highlight">80 milhões de visitas</span>.</p>
-                <p>O loop principal é: colete recursos → crie armas e armaduras → enfrente mobs e bosses → suba de nível → repita.</p>
+        <!-- ================= EXP ================= -->
+        <section id="exp">
+            <h2>📈 EXP & PROGRESSÃO</h2>
+            <p>O caminho para a força exige paciência. Aqui estão os locais onde os aventureiros costumam treinar.</p>
+            
+            <div class="warning">
+                <strong>⚠️ AVISO:</strong> O jogo contém luzes piscantes. Tenha cuidado.
+            </div>
+
+            <h3>Melhores Locais de Farm</h3>
+            <table>
+                <tr><th>Local</th><th>Nível Recomendado</th><th>Inimigos / XP</th></tr>
+                <tr><td><strong>Ilha do Espantalho</strong></td><td>20+</td><td>Espantalhos (800 XP) - Aparecem à noite</td></tr>
+                <tr><td>Montanhas</td><td>12-20</td><td>Golems de Gelo (450 XP), Mercenários</td></tr>
+                <tr><td>Vulcão</td><td>10-15</td><td>Golems de Magma</td></tr>
+            </table>
+            <p><em>*Dica: Na Ilha do Espantalho, suba nas pedras para atacar de longe com segurança.</em></p>
+
+            <div class="image-box">
+                [ESPAÇO PARA IMAGEM DO MAPA DA ILHA DO ESPANTALHO]
+            </div>
+        </section>
+
+        <!-- ================= MAPA ================= -->
+        <section id="mapa">
+            <h2>🗺️ MAPA DO MUNDO</h2>
+            <p>O mundo de Pilgrammed é vasto. Use os espelhos para viajar rapidamente entre as áreas descobertas.</p>
+            
+            <div class="image-box" style="min-height: 250px;">
+                [ESPAÇO PARA O MAPA GERAL DO JOGO - COLE O LINK DA IMAGEM AQUI]
+            </div>
+            
+            <h3>Áreas Conhecidas (Exemplos)</h3>
+            <ul>
+                <li><strong>Vermeil Village:</strong> Área inicial segura.</li>
+                <li><strong>Cobalt Cavern:</strong> Caverna subaquática com o boss Purple Shark.</li>
+                <li><strong>Big Bay:</strong> Área portuária com piratas.</li>
+                <li><strong>Upper Factory:</strong> Área avançada com o ferreiro Overseer Duffy.</li>
+                <li><strong>The Landfill:</strong> Local do boss Killer Chicken.</li>
+            </ul>
+        </section>
+
+        <!-- ================= ARMAS ================= -->
+        <section id="armas">
+            <h2>⚔️ ARSENAL</h2>
+            <p>Existem centenas de armas. Aqui estão algumas das mais notáveis, divididas por tipo.</p>
+
+            <h3>Corpo a Corpo (Melee)</h3>
+            <table>
+                <tr><th>Arma</th><th>Tipo</th><th>Origem / Drop</th></tr>
+                <tr><td>Green Gloves</td><td>Fist (Soco)</td><td>Killer Chicken (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
+                <tr><td>Bone Claws</td><td>Fist (Soco)</td><td>The Patris (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
+                <tr><td>Knight's Glaive</td><td>Spear (Lança)</td><td>Candle Knight (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
+                <tr><td>Ceremonial Greatblade</td><td>Greatsword</td><td>Legacy of the Legion / Bai <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+            </table>
+
+            <h3>Longa Distância (Ranged)</h3>
+            <table>
+                <tr><th>Arma</th><th>Tipo</th><th>Origem / Drop</th></tr>
+                <tr><td>Seer Smartgun</td><td>Gun (Pistola)</td><td>Criada por Overseer Duffy <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+                <tr><td>Daedalus Shot</td><td>Bow (Arco)</td><td>Criada por Overseer Duffy <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+                <tr><td>Teddy</td><td>Gun (SMG)</td><td>Criada por Wolfgang <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+            </table>
+
+            <h3>Invocação / Magia (Mage)</h3>
+            <table>
+                <tr><th>Arma</th><th>Tipo</th><th>Origem / Drop</th></tr>
+                <tr><td>Catatome</td><td>Staff</td><td>Caixões nas Catacumbas <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+                <tr><td>Bigfish Gauntlet</td><td>Staff</td><td>Big Fish (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
+                <tr><td>Vine Wand</td><td>Wand</td><td>Loja da Friendly Witch <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+            </table>
+        </section>
+
+        <!-- ================= BOSSES ================= -->
+        <section id="bosses">
+            <h2>💀 BESTIÁRIO</h2>
+            <p>Existem 21 bosses principais e 16 secretos. Todos dão recompensas únicas.</p>
+
+            <h3>Galeria de Bosses</h3>
+            <div class="boss-grid">
                 
-                <div class="warning">
-                    <strong>⚠️ AVISO IMPORTANTE:</strong> O jogo contém <strong>muitas luzes piscantes e tremores de tela</strong>. Há um aviso oficial de fotossensibilidade/epilepsia na tela inicial. Tenha cuidado se você for sensível a esse tipo de efeito.
+                <!-- BOSS 1 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 1">
+                    <span>Nome do Boss 1</span>
                 </div>
 
-                <h3>Dicas para Iniciantes</h3>
-                <ul>
-                    <li><strong>Não corra antes de ter gear:</strong> A densidade de inimigos aumenta conforme você se afasta das cidades iniciais. Não vá longe demais sem equipamento decente.</li>
-                    <li><strong>Priorize a bancada de criação:</strong> Nas primeiras horas, foque em upar sua crafting bench. Esquemas raros de baús distantes são inúteis se sua bancada não suporta o tier.</li>
-                    <li><strong>Faça o quadro de quests diárias:</strong> O ouro e XP de um quadro cheio financiam o próximo tier de armas e armaduras.</li>
-                    <li><strong>Use TODOS os itens:</strong> Itens de boss (como a Vuvuzela do Thief King) são essenciais para certas situações.</li>
-                </ul>
-            </div>
-        </section>
+                <!-- BOSS 2 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 2">
+                    <span>Nome do Boss 2</span>
+                </div>
 
-        <!-- GUILDAS -->
-        <section id="guildas">
-            <div class="card">
-                <h2>Guildas de Pilgrammed</h2>
-                <p>Existem <span class="highlight">5 Guildas</span> no total. Você pode entrar em todas ao mesmo tempo, mas apenas <strong>uma</strong> pode ser designada como sua <strong>Guilda Primária</strong>.</p>
+                <!-- BOSS 3 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 3">
+                    <span>Nome do Boss 3</span>
+                </div>
 
-                <h3>Lista de Guildas</h3>
-                <table>
-                    <tr>
-                        <th>Guilda</th>
-                        <th>Como Entrar</th>
-                        <th>Método de XP</th>
-                    </tr>
-                    <tr>
-                        <td><strong>Elite Knights</strong></td>
-                        <td>Complete 2 quests iniciais (ex: Thief Trouble) e fale com Kyle</td>
-                        <td>Derrotar bosses em grupo / Operações do Kyle</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Eggroost Observatory</strong></td>
-                        <td>Complete a quest "Eggy Antics" e fale com Marometro</td>
-                        <td>Variado</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Chaos Cultists</strong></td>
-                        <td>Complete "Innocuous Induction" com Rafaes</td>
-                        <td>Fechar Chaos Rifts</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Kai Legion</strong></td>
-                        <td>Derrote Kai Lazurai e fale com ele</td>
-                        <td>Duelar outros jogadores</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Post-Pescatarian</strong></td>
-                        <td>Dê o Onyx bowl com o peixe correto e fale com La Tene</td>
-                        <td>Pescar</td>
-                    </tr>
-                </table>
+                <!-- BOSS 4 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 4">
+                    <span>Nome do Boss 4</span>
+                </div>
 
-                <h3>Ranks e Recompensas</h3>
-                <p>Os ranks são: <strong>Novice → Apprentice (2.500 XP) → Journeyman (10.000 XP) → Master (25.000 XP) → Legend (75.000 XP)</strong>.</p>
-                <p><strong>Importante:</strong> Apenas sua Guilda Primária pode passar de Journeyman para Master e Legend. Trocar de primária reseta seu progresso além de Journeyman de volta para 10.000 XP.</p>
-                <p>As recompensas incluem itens exclusivos nas lojas das guildas e técnicas (techniques) especiais.</p>
-            </div>
-        </section>
+                <!-- BOSS 5 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 5">
+                    <span>Nome do Boss 5</span>
+                </div>
 
-        <!-- FARM & NÍVEL -->
-        <section id="farm">
-            <div class="card">
-                <h2>Farm de EXP e Soul Levels</h2>
-                <p>O sistema de progressão permanente pós-limite é chamado de <strong>Soul Level</strong>. Ele funciona assim:</p>
-                <ul>
-                    <li>Cada <strong>renascimento (rebirth)</strong> concede <strong>1 Soul Fragment</strong> e um bônus de <strong>+50% de XP</strong> por fragmento (acumula até 5 fragmentos).</li>
-                    <li><strong>5 Fragmentos = 1 Soul Level</strong>.</li>
-                    <li>O Soul Level máximo é <strong>13</strong>, precisando de 65 fragmentos no total.</li>
-                </ul>
+                <!-- BOSS 6 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 6">
+                    <span>Nome do Boss 6</span>
+                </div>
 
-                <h3>O que cada Soul Level dá</h3>
-                <p>Cada nível concede <strong>+10 de HP</strong> (e outros bônus que podem variar).</p>
+                <!-- BOSS 7 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 7">
+                    <span>Nome do Boss 7</span>
+                </div>
 
-                <h3>Onde Farmar XP</h3>
-                <ul>
-                    <li><strong>Bosses:</strong> A fonte mais consistente. Bosses mais difíceis dão mais XP (ex: The Skeleton dá 2.400 XP).</li>
-                    <li><strong>Quests:</strong> O quadro de quests diárias e chains dão ouro e XP para financiar seu próximo tier.</li>
-                    <li><strong>Guilda Primária:</strong> Ela dá um bônus passivo de <strong>5% do XP regular dos inimigos</strong> como Guild XP.</li>
-                </ul>
-            </div>
-        </section>
+                <!-- BOSS 8 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 8">
+                    <span>Nome do Boss 8</span>
+                </div>
 
-        <!-- BUILDS -->
-        <section id="builds">
-            <div class="card">
-                <h2>Builds Recomendadas</h2>
+                <!-- BOSS 9 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 9">
+                    <span>Nome do Boss 9</span>
+                </div>
+
+                <!-- BOSS 10 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 10">
+                    <span>Nome do Boss 10</span>
+                </div>
                 
-                <h3>🛡️ Build Tanque (A Mais Fácil e "OP")</h3>
-                <p>Segundo a comunidade, esta é a build mais fácil para enfrentar <strong>quase todos os bosses</strong>. Você simplesmente não morre.</p>
-                <ul>
-                    <li><strong>Armas:</strong> Mephiscoles (espada pesada) ou qualquer arma pesada.</li>
-                    <li><strong>Itens essenciais:</strong> Elite Shield, Idol of Solitude, <span class="highlight">Blood Chalice</span> (cura), Royal Amulet, Titan Brace.</li>
-                    <li><strong>Armadura:</strong> Full Viking ou Copper Mech.</li>
-                    <li><strong>Aces (Habilidades):</strong> Tank, Juggernaut, Resistance.</li>
-                </ul>
-                <p><strong>Estratégia:</strong> Stacke defesa e redução de dano. Use o Blood Chalice para se curar enquanto troca dano. Funciona contra praticamente tudo.</p>
+                <!-- BOSS 11 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 11">
+                    <span>Nome do Boss 11</span>
+                </div>
 
-                <h3>⚡ Build Crítico (Dano Alto)</h3>
-                <p>Focada em chance de crítico e dano explosivo.</p>
-                <ul>
-                    <li><strong>Armas:</strong> Legendary Evil Needle ou Legendary Sunyata com <strong>Charm Gem</strong>.</li>
-                    <li><strong>Itens:</strong> Fragile Prism Crown, Fragile Patchwork, Deft Draining Stake, Deft Corroded Scalpel, Deft Fragile Whetstone, Deft Royal Antenna, Deft Sharktooth Necklace.</li>
-                    <li><strong>Aces:</strong> Delicate, Rude, Juggernaut, Base Fearmonger.</li>
-                </ul>
-                <p><strong>Resultado:</strong> Praticamente 100% de chance de crítico, com danos altíssimos.</p>
+                <!-- BOSS 12 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 12">
+                    <span>Nome do Boss 12</span>
+                </div>
 
-                <h3>💎 Dica sobre Gemas</h3>
-                <p>As gemas mudam completamente o comportamento das armas. Alguns destaques:</p>
-                <ul>
-                    <li><strong>Light Gem:</strong> Excelente para armas lentas (aumenta velocidade de ataque em 20%).</li>
-                    <li><strong>Charm Gem:</strong> Sinergia perfeita com builds de crítico.</li>
-                    <li><strong>Blood Gem:</strong> A descrição engana; ela aumenta a duração de status/projéteis, ótima para magias.</li>
-                </ul>
+                <!-- BOSS 13 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 13">
+                    <span>Nome do Boss 13</span>
+                </div>
+
+                <!-- BOSS 14 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 14">
+                    <span>Nome do Boss 14</span>
+                </div>
+
+                <!-- BOSS 15 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 15">
+                    <span>Nome do Boss 15</span>
+                </div>
+
+                <!-- BOSS 16 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 16">
+                    <span>Nome do Boss 16</span>
+                </div>
+
+                <!-- BOSS 17 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 17">
+                    <span>Nome do Boss 17</span>
+                </div>
+
+                <!-- BOSS 18 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 18">
+                    <span>Nome do Boss 18</span>
+                </div>
+
+                <!-- BOSS 19 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 19">
+                    <span>Nome do Boss 19</span>
+                </div>
+
+                <!-- BOSS 20 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 20">
+                    <span>Nome do Boss 20</span>
+                </div>
+                
+                <!-- BOSS 21 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 21">
+                    <span>Nome do Boss 21</span>
+                </div>
+
+                <!-- BOSS 22 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 22">
+                    <span>Nome do Boss 22</span>
+                </div>
+
+                <!-- BOSS 23 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 23">
+                    <span>Nome do Boss 23</span>
+                </div>
+
+                <!-- BOSS 24 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 24">
+                    <span>Nome do Boss 24</span>
+                </div>
+
+                <!-- BOSS 25 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 25">
+                    <span>Nome do Boss 25</span>
+                </div>
+
+                <!-- BOSS 26 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 26">
+                    <span>Nome do Boss 26</span>
+                </div>
+
+                <!-- BOSS 27 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 27">
+                    <span>Nome do Boss 27</span>
+                </div>
+
+                <!-- BOSS 28 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 28">
+                    <span>Nome do Boss 28</span>
+                </div>
+
+                <!-- BOSS 29 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 29">
+                    <span>Nome do Boss 29</span>
+                </div>
+
+                <!-- BOSS 30 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 30">
+                    <span>Nome do Boss 30</span>
+                </div>
+                
+                <!-- BOSS 31 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 31">
+                    <span>Nome do Boss 31</span>
+                </div>
+
+                <!-- BOSS 32 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 32">
+                    <span>Nome do Boss 32</span>
+                </div>
+
+                <!-- BOSS 33 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 33">
+                    <span>Nome do Boss 33</span>
+                </div>
+
+                <!-- BOSS 34 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 34">
+                    <span>Nome do Boss 34</span>
+                </div>
+
+                <!-- BOSS 35 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 35">
+                    <span>Nome do Boss 35</span>
+                </div>
+
+                <!-- BOSS 36 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 36">
+                    <span>Nome do Boss 36</span>
+                </div>
+
+                <!-- BOSS 37 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 37">
+                    <span>Nome do Boss 37</span>
+                </div>
+
+                <!-- BOSS 38 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 38">
+                    <span>Nome do Boss 38</span>
+                </div>
+
+                <!-- BOSS 39 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 39">
+                    <span>Nome do Boss 39</span>
+                </div>
+
+                <!-- BOSS 40 -->
+                <div class="boss-card">
+                    <img src="COLE_O_LINK_AQUI" alt="Boss 40">
+                    <span>Nome do Boss 40</span>
+                </div>
+
             </div>
         </section>
 
-        <!-- BOSSES -->
-        <section id="bosses">
-            <div class="card">
-                <h2>Bosses de Pilgrammed</h2>
-                <p>Existem <strong>21 bosses "principais"</strong> (com conquistas públicas) e <strong>16 bosses "secretos"</strong>, além de bosses de eventos limitados.</p>
+        <!-- ================= GUILDAS ================= -->
+        <section id="guildas">
+            <h2>🛡️ GUILDAS</h2>
+            <p>Existem 5 guildas. Você pode entrar em todas, mas apenas uma pode ser a <strong>Primária</strong> (para ranks altos).</p>
 
-                <h3>Exemplos de Bosses (com Stats)</h3>
-                <table>
-                    <tr>
-                        <th>Boss</th>
-                        <th>HP</th>
-                        <th>Dano</th>
-                        <th>Defesa</th>
-                        <th>Ouro</th>
-                        <th>Elemento</th>
-                    </tr>
-                    <tr>
-                        <td>Thief King</td>
-                        <td>360</td>
-                        <td>10</td>
-                        <td>4</td>
-                        <td>50</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>Yalgaroth</td>
-                        <td>800</td>
-                        <td>40</td>
-                        <td>10</td>
-                        <td>75</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>Kai Guy</td>
-                        <td>1.200</td>
-                        <td>70</td>
-                        <td>4</td>
-                        <td>100</td>
-                        <td>-</td>
-                    </tr>
-                    <tr>
-                        <td>Granny</td>
-                        <td>1.600</td>
-                        <td>60</td>
-                        <td>25</td>
-                        <td>100</td>
-                        <td>Earth</td>
-                    </tr>
-                    <tr>
-                        <td>Snow Cultist</td>
-                        <td>1.800</td>
-                        <td>70</td>
-                        <td>20</td>
-                        <td>250</td>
-                        <td>Frost</td>
-                    </tr>
-                    <tr>
-                        <td>The Skeleton</td>
-                        <td>2.000</td>
-                        <td>70</td>
-                        <td>12</td>
-                        <td>300</td>
-                        <td>Undead</td>
-                    </tr>
-                </table>
-                <p><em>*Dados baseados na wiki oficial. Stats podem variar com atualizações.</em></p>
-
-                <h3>Dica contra Bosses</h3>
-                <ul>
-                    <li><strong>Hit & Run:</strong> Bata e corra. Use magia, depois espada, depois arco. Não fique parado.</li>
-                    <li><strong>Build Tanque:</strong> Se estiver com dificuldade, a build de tanque (acima) torna a maioria dos bosses trivial.</li>
-                    <li><strong>Junte um grupo:</strong> Em multiplayer, o HP dos bosses aumenta com o número de jogadores (fórmula: M * (321/250)^n), mas o dano dividido facilita.</li>
-                </ul>
-            </div>
-        </section>
-    </main>
-
-</body>
-</html>
+          
