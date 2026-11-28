@@ -10,6 +10,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth; /* Rolagem suave ao clicar nos links */
         }
 
         body {
@@ -19,26 +20,13 @@
             color: #e0e0e0;
             line-height: 1.6;
             min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Partículas de fundo */
-        #particles {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
+            padding-top: 80px; /* Espaço para o menu fixo */
         }
 
         /* Cabeçalho */
         header {
-            position: relative;
-            z-index: 2;
             text-align: center;
-            padding: 3rem 1rem 2rem;
+            padding: 2rem 1rem 2rem;
             background: linear-gradient(180deg, rgba(13,13,18,0.9) 0%, rgba(13,13,18,0) 100%);
         }
 
@@ -63,66 +51,53 @@
             font-style: italic;
         }
 
-        /* Navegação */
+        /* Navegação Fixa */
         nav {
-            position: relative;
-            z-index: 2;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
             gap: 0.5rem;
             padding: 1rem;
-            background: rgba(20, 20, 30, 0.8);
+            background: rgba(20, 20, 30, 0.95);
             backdrop-filter: blur(10px);
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
             border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-            position: sticky;
-            top: 0;
         }
 
-        nav button {
+        nav a {
             font-family: 'Cinzel', serif;
-            background: transparent;
+            text-decoration: none;
             color: #aaa;
             border: 1px solid rgba(212, 175, 55, 0.3);
             padding: 0.6rem 1.5rem;
-            cursor: pointer;
             transition: all 0.3s ease;
             font-size: 0.95rem;
             letter-spacing: 1px;
             border-radius: 4px;
         }
 
-        nav button:hover {
+        nav a:hover {
             color: #d4af37;
             border-color: #d4af37;
             box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
             transform: translateY(-2px);
         }
 
-        nav button.active {
-            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2), rgba(212, 175, 55, 0.05));
-            color: #d4af37;
-            border-color: #d4af37;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
-        }
-
         /* Conteúdo principal */
         main {
-            position: relative;
-            z-index: 2;
             max-width: 1100px;
             margin: 0 auto;
             padding: 2rem 1.5rem 4rem;
         }
 
-        .tab-content {
-            display: none;
+        /* Seções (funcionam como as antigas abas) */
+        section {
             animation: fadeInUp 0.6s ease;
-        }
-
-        .tab-content.active {
-            display: block;
+            margin-bottom: 2rem;
         }
 
         @keyframes fadeInUp {
@@ -227,6 +202,8 @@
             border-collapse: collapse;
             margin: 1rem 0;
             font-size: 0.9rem;
+            display: block;
+            overflow-x: auto; /* Permite rolar a tabela no celular */
         }
 
         th {
@@ -236,6 +213,7 @@
             padding: 0.7rem;
             text-align: left;
             border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            white-space: nowrap;
         }
 
         td {
@@ -251,7 +229,7 @@
         /* Responsivo */
         @media (max-width: 768px) {
             h1 { font-size: 2rem; }
-            nav button { padding: 0.5rem 1rem; font-size: 0.85rem; }
+            nav a { padding: 0.5rem 1rem; font-size: 0.8rem; }
             .card { padding: 1.2rem; }
             table { font-size: 0.8rem; }
             th, td { padding: 0.4rem; }
@@ -260,48 +238,46 @@
 </head>
 <body>
 
-    <canvas id="particles"></canvas>
+    <nav>
+        <a href="#inicio">🏠 Início</a>
+        <a href="#guildas">⚔️ Guildas</a>
+        <a href="#farm">📈 Farm & Nível</a>
+        <a href="#builds">🛡️ Builds</a>
+        <a href="#bosses">💀 Bosses</a>
+    </nav>
 
-    <header>
+    <header id="inicio">
         <h1>PILGRAMMED</h1>
         <p class="subtitle">O Guia Completo do Mundo de Ex Machina</p>
     </header>
 
-    <nav>
-        <button class="active" onclick="showTab('inicio', this)">🏠 Início</button>
-        <button onclick="showTab('guildas', this)">⚔️ Guildas</button>
-        <button onclick="showTab('farm', this)">📈 Farm & Nível</button>
-        <button onclick="showTab('builds', this)">🛡️ Builds</button>
-        <button onclick="showTab('bosses', this)">💀 Bosses</button>
-    </nav>
-
     <main>
         <!-- INÍCIO -->
-        <div id="inicio" class="tab-content active">
+        <section>
             <div class="card">
                 <h2>Bem-vindo a Pilgrammed</h2>
-                <p><strong>Pilgrammed: Early Sunset / Ex Machina</strong> é um RPG de mundo aberto no Roblox desenvolvido pela Phexonia Studios. O jogo foi lançado em abril de 2021 e já ultrapassou <span class="highlight">80 milhões de visitas</span> [citation:1][citation:7].</p>
+                <p><strong>Pilgrammed: Early Sunset / Ex Machina</strong> é um RPG de mundo aberto no Roblox desenvolvido pela Phexonia Studios. O jogo foi lançado em abril de 2021 e já ultrapassou <span class="highlight">80 milhões de visitas</span>.</p>
                 <p>O loop principal é: colete recursos → crie armas e armaduras → enfrente mobs e bosses → suba de nível → repita.</p>
                 
                 <div class="warning">
-                    <strong>⚠️ AVISO IMPORTANTE:</strong> O jogo contém <strong>muitas luzes piscantes e tremores de tela</strong>. Há um aviso oficial de fotossensibilidade/epilepsia na tela inicial. Tenha cuidado se você for sensível a esse tipo de efeito [citation:1][citation:2].
+                    <strong>⚠️ AVISO IMPORTANTE:</strong> O jogo contém <strong>muitas luzes piscantes e tremores de tela</strong>. Há um aviso oficial de fotossensibilidade/epilepsia na tela inicial. Tenha cuidado se você for sensível a esse tipo de efeito.
                 </div>
 
                 <h3>Dicas para Iniciantes</h3>
                 <ul>
-                    <li><strong>Não corra antes de ter gear:</strong> A densidade de inimigos aumenta conforme você se afasta das cidades iniciais. Não vá longe demais sem equipamento decente [citation:2].</li>
-                    <li><strong>Priorize a bancada de criação:</strong> Nas primeiras horas, foque em upar sua crafting bench. Esquemas raros de baús distantes são inúteis se sua bancada não suporta o tier [citation:2].</li>
-                    <li><strong>Faça o quadro de quests diárias:</strong> O ouro e XP de um quadro cheio financiam o próximo tier de armas e armaduras [citation:2].</li>
+                    <li><strong>Não corra antes de ter gear:</strong> A densidade de inimigos aumenta conforme você se afasta das cidades iniciais. Não vá longe demais sem equipamento decente.</li>
+                    <li><strong>Priorize a bancada de criação:</strong> Nas primeiras horas, foque em upar sua crafting bench. Esquemas raros de baús distantes são inúteis se sua bancada não suporta o tier.</li>
+                    <li><strong>Faça o quadro de quests diárias:</strong> O ouro e XP de um quadro cheio financiam o próximo tier de armas e armaduras.</li>
                     <li><strong>Use TODOS os itens:</strong> Itens de boss (como a Vuvuzela do Thief King) são essenciais para certas situações.</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
         <!-- GUILDAS -->
-        <div id="guildas" class="tab-content">
+        <section id="guildas">
             <div class="card">
                 <h2>Guildas de Pilgrammed</h2>
-                <p>Existem <span class="highlight">5 Guildas</span> no total. Você pode entrar em todas ao mesmo tempo, mas apenas <strong>uma</strong> pode ser designada como sua <strong>Guilda Primária</strong> [citation:3].</p>
+                <p>Existem <span class="highlight">5 Guildas</span> no total. Você pode entrar em todas ao mesmo tempo, mas apenas <strong>uma</strong> pode ser designada como sua <strong>Guilda Primária</strong>.</p>
 
                 <h3>Lista de Guildas</h3>
                 <table>
@@ -312,43 +288,43 @@
                     </tr>
                     <tr>
                         <td><strong>Elite Knights</strong></td>
-                        <td>Complete 2 quests iniciais (ex: Thief Trouble) e fale com Kyle [citation:13]</td>
-                        <td>Derrotar bosses em grupo / Operações do Kyle [citation:13]</td>
+                        <td>Complete 2 quests iniciais (ex: Thief Trouble) e fale com Kyle</td>
+                        <td>Derrotar bosses em grupo / Operações do Kyle</td>
                     </tr>
                     <tr>
                         <td><strong>Eggroost Observatory</strong></td>
-                        <td>Complete a quest "Eggy Antics" e fale com Marometro [citation:3]</td>
+                        <td>Complete a quest "Eggy Antics" e fale com Marometro</td>
                         <td>Variado</td>
                     </tr>
                     <tr>
                         <td><strong>Chaos Cultists</strong></td>
-                        <td>Complete "Innocuous Induction" com Rafaes [citation:3]</td>
-                        <td>Fechar Chaos Rifts </td>
+                        <td>Complete "Innocuous Induction" com Rafaes</td>
+                        <td>Fechar Chaos Rifts</td>
                     </tr>
                     <tr>
                         <td><strong>Kai Legion</strong></td>
-                        <td>Derrote Kai Lazurai e fale com ele [citation:3]</td>
-                        <td>Duelar outros jogadores </td>
+                        <td>Derrote Kai Lazurai e fale com ele</td>
+                        <td>Duelar outros jogadores</td>
                     </tr>
                     <tr>
                         <td><strong>Post-Pescatarian</strong></td>
-                        <td>Dê o Onyx bowl com o peixe correto e fale com La Tene [citation:3]</td>
-                        <td>Pescar [citation:3]</td>
+                        <td>Dê o Onyx bowl com o peixe correto e fale com La Tene</td>
+                        <td>Pescar</td>
                     </tr>
                 </table>
 
                 <h3>Ranks e Recompensas</h3>
-                <p>Os ranks são: <strong>Novice → Apprentice (2.500 XP) → Journeyman (10.000 XP) → Master (25.000 XP) → Legend (75.000 XP)</strong> [citation:3].</p>
-                <p><strong>Importante:</strong> Apenas sua Guilda Primária pode passar de Journeyman para Master e Legend. Trocar de primária reseta seu progresso além de Journeyman de volta para 10.000 XP [citation:3].</p>
+                <p>Os ranks são: <strong>Novice → Apprentice (2.500 XP) → Journeyman (10.000 XP) → Master (25.000 XP) → Legend (75.000 XP)</strong>.</p>
+                <p><strong>Importante:</strong> Apenas sua Guilda Primária pode passar de Journeyman para Master e Legend. Trocar de primária reseta seu progresso além de Journeyman de volta para 10.000 XP.</p>
                 <p>As recompensas incluem itens exclusivos nas lojas das guildas e técnicas (techniques) especiais.</p>
             </div>
-        </div>
+        </section>
 
         <!-- FARM & NÍVEL -->
-        <div id="farm" class="tab-content">
+        <section id="farm">
             <div class="card">
                 <h2>Farm de EXP e Soul Levels</h2>
-                <p>O sistema de progressão permanente pós-limite é chamado de <strong>Soul Level</strong>. Ele funciona assim [citation:8]:</p>
+                <p>O sistema de progressão permanente pós-limite é chamado de <strong>Soul Level</strong>. Ele funciona assim:</p>
                 <ul>
                     <li>Cada <strong>renascimento (rebirth)</strong> concede <strong>1 Soul Fragment</strong> e um bônus de <strong>+50% de XP</strong> por fragmento (acumula até 5 fragmentos).</li>
                     <li><strong>5 Fragmentos = 1 Soul Level</strong>.</li>
@@ -360,27 +336,27 @@
 
                 <h3>Onde Farmar XP</h3>
                 <ul>
-                    <li><strong>Bosses:</strong> A fonte mais consistente. Bosses mais difíceis dão mais XP (ex: The Skeleton dá 2.400 XP) [citation:14].</li>
-                    <li><strong>Quests:</strong> O quadro de quests diárias e chains dão ouro e XP para financiar seu próximo tier [citation:2].</li>
-                    <li><strong>Guilda Primária:</strong> Ela dá um bônus passivo de <strong>5% do XP regular dos inimigos</strong> como Guild XP [citation:3].</li>
+                    <li><strong>Bosses:</strong> A fonte mais consistente. Bosses mais difíceis dão mais XP (ex: The Skeleton dá 2.400 XP).</li>
+                    <li><strong>Quests:</strong> O quadro de quests diárias e chains dão ouro e XP para financiar seu próximo tier.</li>
+                    <li><strong>Guilda Primária:</strong> Ela dá um bônus passivo de <strong>5% do XP regular dos inimigos</strong> como Guild XP.</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
         <!-- BUILDS -->
-        <div id="builds" class="tab-content">
+        <section id="builds">
             <div class="card">
                 <h2>Builds Recomendadas</h2>
                 
                 <h3>🛡️ Build Tanque (A Mais Fácil e "OP")</h3>
-                <p>Segundo a comunidade, esta é a build mais fácil para enfrentar <strong>quase todos os bosses</strong>. Você simplesmente não morre [citation:6].</p>
+                <p>Segundo a comunidade, esta é a build mais fácil para enfrentar <strong>quase todos os bosses</strong>. Você simplesmente não morre.</p>
                 <ul>
                     <li><strong>Armas:</strong> Mephiscoles (espada pesada) ou qualquer arma pesada.</li>
                     <li><strong>Itens essenciais:</strong> Elite Shield, Idol of Solitude, <span class="highlight">Blood Chalice</span> (cura), Royal Amulet, Titan Brace.</li>
                     <li><strong>Armadura:</strong> Full Viking ou Copper Mech.</li>
                     <li><strong>Aces (Habilidades):</strong> Tank, Juggernaut, Resistance.</li>
                 </ul>
-                <p><strong>Estratégia:</strong> Stacke defesa e redução de dano. Use o Blood Chalice para se curar enquanto troca dano. Funciona contra praticamente tudo [citation:6].</p>
+                <p><strong>Estratégia:</strong> Stacke defesa e redução de dano. Use o Blood Chalice para se curar enquanto troca dano. Funciona contra praticamente tudo.</p>
 
                 <h3>⚡ Build Crítico (Dano Alto)</h3>
                 <p>Focada em chance de crítico e dano explosivo.</p>
@@ -389,23 +365,23 @@
                     <li><strong>Itens:</strong> Fragile Prism Crown, Fragile Patchwork, Deft Draining Stake, Deft Corroded Scalpel, Deft Fragile Whetstone, Deft Royal Antenna, Deft Sharktooth Necklace.</li>
                     <li><strong>Aces:</strong> Delicate, Rude, Juggernaut, Base Fearmonger.</li>
                 </ul>
-                <p><strong>Resultado:</strong> Praticamente 100% de chance de crítico, com danos altíssimos [citation:6].</p>
+                <p><strong>Resultado:</strong> Praticamente 100% de chance de crítico, com danos altíssimos.</p>
 
                 <h3>💎 Dica sobre Gemas</h3>
-                <p>As gemas mudam completamente o comportamento das armas. Alguns destaques :</p>
+                <p>As gemas mudam completamente o comportamento das armas. Alguns destaques:</p>
                 <ul>
                     <li><strong>Light Gem:</strong> Excelente para armas lentas (aumenta velocidade de ataque em 20%).</li>
                     <li><strong>Charm Gem:</strong> Sinergia perfeita com builds de crítico.</li>
                     <li><strong>Blood Gem:</strong> A descrição engana; ela aumenta a duração de status/projéteis, ótima para magias.</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
         <!-- BOSSES -->
-        <div id="bosses" class="tab-content">
+        <section id="bosses">
             <div class="card">
                 <h2>Bosses de Pilgrammed</h2>
-                <p>Existem <strong>21 bosses "principais"</strong> (com conquistas públicas) e <strong>16 bosses "secretos"</strong>, além de bosses de eventos limitados .</p>
+                <p>Existem <strong>21 bosses "principais"</strong> (com conquistas públicas) e <strong>16 bosses "secretos"</strong>, além de bosses de eventos limitados.</p>
 
                 <h3>Exemplos de Bosses (com Stats)</h3>
                 <table>
@@ -466,40 +442,17 @@
                         <td>Undead</td>
                     </tr>
                 </table>
-                <p><em>*Dados baseados na wiki oficial. Stats podem variar com atualizações [citation:14].</em></p>
+                <p><em>*Dados baseados na wiki oficial. Stats podem variar com atualizações.</em></p>
 
                 <h3>Dica contra Bosses</h3>
                 <ul>
                     <li><strong>Hit & Run:</strong> Bata e corra. Use magia, depois espada, depois arco. Não fique parado.</li>
-                    <li><strong>Build Tanque:</strong> Se estiver com dificuldade, a build de tanque (acima) torna a maioria dos bosses trivial [citation:6].</li>
-                    <li><strong>Junte um grupo:</strong> Em multiplayer, o HP dos bosses aumenta com o número de jogadores (fórmula: M * (321/250)^n), mas o dano dividido facilita .</li>
+                    <li><strong>Build Tanque:</strong> Se estiver com dificuldade, a build de tanque (acima) torna a maioria dos bosses trivial.</li>
+                    <li><strong>Junte um grupo:</strong> Em multiplayer, o HP dos bosses aumenta com o número de jogadores (fórmula: M * (321/250)^n), mas o dano dividido facilita.</li>
                 </ul>
             </div>
-        </div>
+        </section>
     </main>
 
-    <script>
-        // Sistema de Abas
-        function showTab(tabId, btn) {
-            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-            
-            document.getElementById(tabId).classList.add('active');
-            btn.classList.add('active');
-        }
-
-        // Partículas de brasas
-        const canvas = document.getElementById('particles');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
-
-        class Particle {
-            constructor() {
-    
+</body>
+</html>
