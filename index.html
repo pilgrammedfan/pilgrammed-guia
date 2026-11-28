@@ -6,7 +6,7 @@
     <title>Pilgrammed - O Tomo Perdido</title>
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=MedievalSharp&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         
         body {
             background-color: #2b1d14;
@@ -30,7 +30,7 @@
             box-shadow: 0 4px 10px rgba(0,0,0,0.8);
         }
         
-        nav a {
+        nav button {
             font-family: 'Press Start 2P', cursive;
             font-size: 9px;
             color: #c9a227;
@@ -39,8 +39,13 @@
             background: #2b1d14;
             border: 2px solid #4a3625;
             transition: 0.2s;
+            cursor: pointer;
         }
-        nav a:hover { background: #4a3625; color: #fff; border-color: #c9a227; }
+        nav button:hover, nav button.active { 
+            background: #4a3625; 
+            color: #fff; 
+            border-color: #c9a227; 
+        }
 
         /* --- LIVRO --- */
         .book-container {
@@ -55,6 +60,7 @@
             padding: 30px 20px;
             box-shadow: inset 0 0 40px rgba(0,0,0,0.3), 0 0 30px rgba(0,0,0,0.9);
             position: relative;
+            min-height: 500px; /* Garante um tamanho mínimo para o livro */
         }
         
         .book-container::before {
@@ -81,6 +87,19 @@
         
         .highlight { background: #c9a227; color: #1a110a; padding: 0 4px; font-weight: bold; }
         .warning { background: #e6d5b8; border-left: 5px solid #8b0000; padding: 10px; margin: 15px 0; font-size: 14px; }
+
+        /* --- CONTROLE DAS ABAS --- */
+        .aba-conteudo {
+            display: none; /* Esconde todas as abas por padrão */
+            animation: fadeIn 0.5s ease;
+        }
+        .aba-conteudo.ativa {
+            display: block; /* Mostra apenas a aba ativa */
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* --- ESPAÇO PARA IMAGENS --- */
         .image-box {
@@ -167,7 +186,7 @@
             h1 { font-size: 12px; }
             h2 { font-size: 11px; }
             h3 { font-size: 9px; }
-            nav a { font-size: 7px; padding: 6px; }
+            nav button { font-size: 7px; padding: 6px; }
             .book-container { padding: 15px 10px; border-width: 5px; }
             table { font-size: 12px; }
             .boss-grid { grid-template-columns: repeat(2, 1fr); }
@@ -177,12 +196,12 @@
 <body>
 
     <nav>
-        <a href="#exp">EXP</a>
-        <a href="#mapa">MAPA</a>
-        <a href="#armas">ARMAS</a>
-        <a href="#bosses">BOSSES</a>
-        <a href="#guildas">GUILDAS</a>
-        <a href="#montarias">MONTARIAS</a>
+        <button class="active" onclick="mudarAba('exp', this)">EXP</button>
+        <button onclick="mudarAba('mapa', this)">MAPA</button>
+        <button onclick="mudarAba('armas', this)">ARMAS</button>
+        <button onclick="mudarAba('bosses', this)">BOSSES</button>
+        <button onclick="mudarAba('guildas', this)">GUILDAS</button>
+        <button onclick="mudarAba('montarias', this)">MONTARIAS</button>
     </nav>
 
     <div class="book-container">
@@ -190,7 +209,7 @@
         <p style="text-align:center; font-style:italic;">Um guia antigo para sobreviver ao mundo de Ex Machina.</p>
 
         <!-- ================= EXP ================= -->
-        <section id="exp">
+        <div id="exp" class="aba-conteudo ativa">
             <h2>📈 EXP & PROGRESSÃO</h2>
             <p>O caminho para a força exige paciência. Aqui estão os locais onde os aventureiros costumam treinar.</p>
             
@@ -210,10 +229,10 @@
             <div class="image-box">
                 [ESPAÇO PARA IMAGEM DO MAPA DA ILHA DO ESPANTALHO]
             </div>
-        </section>
+        </div>
 
         <!-- ================= MAPA ================= -->
-        <section id="mapa">
+        <div id="mapa" class="aba-conteudo">
             <h2>🗺️ MAPA DO MUNDO</h2>
             <p>O mundo de Pilgrammed é vasto. Use os espelhos para viajar rapidamente entre as áreas descobertas.</p>
             
@@ -229,41 +248,41 @@
                 <li><strong>Upper Factory:</strong> Área avançada com o ferreiro Overseer Duffy.</li>
                 <li><strong>The Landfill:</strong> Local do boss Killer Chicken.</li>
             </ul>
-        </section>
+        </div>
 
         <!-- ================= ARMAS ================= -->
-        <section id="armas">
+        <div id="armas" class="aba-conteudo">
             <h2>⚔️ ARSENAL</h2>
             <p>Existem centenas de armas. Aqui estão algumas das mais notáveis, divididas por tipo.</p>
 
             <h3>Corpo a Corpo (Melee)</h3>
             <table>
                 <tr><th>Arma</th><th>Tipo</th><th>Origem / Drop</th></tr>
-                <tr><td>Green Gloves</td><td>Fist (Soco)</td><td>Killer Chicken (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
-                <tr><td>Bone Claws</td><td>Fist (Soco)</td><td>The Patris (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
-                <tr><td>Knight's Glaive</td><td>Spear (Lança)</td><td>Candle Knight (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
-                <tr><td>Ceremonial Greatblade</td><td>Greatsword</td><td>Legacy of the Legion / Bai <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+                <tr><td>Green Gloves</td><td>Fist (Soco)</td><td>Killer Chicken (Boss) <a href="#bosses" class="btn-link" onclick="mudarAba('bosses', document.querySelector('nav button:nth-child(4)'))">Ver Boss</a></td></tr>
+                <tr><td>Bone Claws</td><td>Fist (Soco)</td><td>The Patris (Boss) <a href="#bosses" class="btn-link" onclick="mudarAba('bosses', document.querySelector('nav button:nth-child(4)'))">Ver Boss</a></td></tr>
+                <tr><td>Knight's Glaive</td><td>Spear (Lança)</td><td>Candle Knight (Boss) <a href="#bosses" class="btn-link" onclick="mudarAba('bosses', document.querySelector('nav button:nth-child(4)'))">Ver Boss</a></td></tr>
+                <tr><td>Ceremonial Greatblade</td><td>Greatsword</td><td>Legacy of the Legion / Bai <a href="#mapa" class="btn-link" onclick="mudarAba('mapa', document.querySelector('nav button:nth-child(2)'))">Ver Mapa</a></td></tr>
             </table>
 
             <h3>Longa Distância (Ranged)</h3>
             <table>
                 <tr><th>Arma</th><th>Tipo</th><th>Origem / Drop</th></tr>
-                <tr><td>Seer Smartgun</td><td>Gun (Pistola)</td><td>Criada por Overseer Duffy <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
-                <tr><td>Daedalus Shot</td><td>Bow (Arco)</td><td>Criada por Overseer Duffy <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
-                <tr><td>Teddy</td><td>Gun (SMG)</td><td>Criada por Wolfgang <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+                <tr><td>Seer Smartgun</td><td>Gun (Pistola)</td><td>Criada por Overseer Duffy <a href="#mapa" class="btn-link" onclick="mudarAba('mapa', document.querySelector('nav button:nth-child(2)'))">Ver Mapa</a></td></tr>
+                <tr><td>Daedalus Shot</td><td>Bow (Arco)</td><td>Criada por Overseer Duffy <a href="#mapa" class="btn-link" onclick="mudarAba('mapa', document.querySelector('nav button:nth-child(2)'))">Ver Mapa</a></td></tr>
+                <tr><td>Teddy</td><td>Gun (SMG)</td><td>Criada por Wolfgang <a href="#mapa" class="btn-link" onclick="mudarAba('mapa', document.querySelector('nav button:nth-child(2)'))">Ver Mapa</a></td></tr>
             </table>
 
             <h3>Invocação / Magia (Mage)</h3>
             <table>
                 <tr><th>Arma</th><th>Tipo</th><th>Origem / Drop</th></tr>
-                <tr><td>Catatome</td><td>Staff</td><td>Caixões nas Catacumbas <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
-                <tr><td>Bigfish Gauntlet</td><td>Staff</td><td>Big Fish (Boss) <a href="#bosses" class="btn-link">Ver Boss</a></td></tr>
-                <tr><td>Vine Wand</td><td>Wand</td><td>Loja da Friendly Witch <a href="#mapa" class="btn-link">Ver Mapa</a></td></tr>
+                <tr><td>Catatome</td><td>Staff</td><td>Caixões nas Catacumbas <a href="#mapa" class="btn-link" onclick="mudarAba('mapa', document.querySelector('nav button:nth-child(2)'))">Ver Mapa</a></td></tr>
+                <tr><td>Bigfish Gauntlet</td><td>Staff</td><td>Big Fish (Boss) <a href="#bosses" class="btn-link" onclick="mudarAba('bosses', document.querySelector('nav button:nth-child(4)'))">Ver Boss</a></td></tr>
+                <tr><td>Vine Wand</td><td>Wand</td><td>Loja da Friendly Witch <a href="#mapa" class="btn-link" onclick="mudarAba('mapa', document.querySelector('nav button:nth-child(2)'))">Ver Mapa</a></td></tr>
             </table>
-        </section>
+        </div>
 
         <!-- ================= BOSSES ================= -->
-        <section id="bosses">
+        <div id="bosses" class="aba-conteudo">
             <h2>💀 BESTIÁRIO</h2>
             <p>Existem 21 bosses principais e 16 secretos. Todos dão recompensas únicas.</p>
 
@@ -330,192 +349,83 @@
                     <span>Nome do Boss 10</span>
                 </div>
                 
-                <!-- BOSS 11 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 11">
-                    <span>Nome do Boss 11</span>
-                </div>
-
-                <!-- BOSS 12 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 12">
-                    <span>Nome do Boss 12</span>
-                </div>
-
-                <!-- BOSS 13 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 13">
-                    <span>Nome do Boss 13</span>
-                </div>
-
-                <!-- BOSS 14 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 14">
-                    <span>Nome do Boss 14</span>
-                </div>
-
-                <!-- BOSS 15 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 15">
-                    <span>Nome do Boss 15</span>
-                </div>
-
-                <!-- BOSS 16 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 16">
-                    <span>Nome do Boss 16</span>
-                </div>
-
-                <!-- BOSS 17 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 17">
-                    <span>Nome do Boss 17</span>
-                </div>
-
-                <!-- BOSS 18 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 18">
-                    <span>Nome do Boss 18</span>
-                </div>
-
-                <!-- BOSS 19 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 19">
-                    <span>Nome do Boss 19</span>
-                </div>
-
-                <!-- BOSS 20 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 20">
-                    <span>Nome do Boss 20</span>
-                </div>
-                
-                <!-- BOSS 21 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 21">
-                    <span>Nome do Boss 21</span>
-                </div>
-
-                <!-- BOSS 22 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 22">
-                    <span>Nome do Boss 22</span>
-                </div>
-
-                <!-- BOSS 23 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 23">
-                    <span>Nome do Boss 23</span>
-                </div>
-
-                <!-- BOSS 24 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 24">
-                    <span>Nome do Boss 24</span>
-                </div>
-
-                <!-- BOSS 25 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 25">
-                    <span>Nome do Boss 25</span>
-                </div>
-
-                <!-- BOSS 26 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 26">
-                    <span>Nome do Boss 26</span>
-                </div>
-
-                <!-- BOSS 27 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 27">
-                    <span>Nome do Boss 27</span>
-                </div>
-
-                <!-- BOSS 28 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 28">
-                    <span>Nome do Boss 28</span>
-                </div>
-
-                <!-- BOSS 29 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 29">
-                    <span>Nome do Boss 29</span>
-                </div>
-
-                <!-- BOSS 30 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 30">
-                    <span>Nome do Boss 30</span>
-                </div>
-                
-                <!-- BOSS 31 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 31">
-                    <span>Nome do Boss 31</span>
-                </div>
-
-                <!-- BOSS 32 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 32">
-                    <span>Nome do Boss 32</span>
-                </div>
-
-                <!-- BOSS 33 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 33">
-                    <span>Nome do Boss 33</span>
-                </div>
-
-                <!-- BOSS 34 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 34">
-                    <span>Nome do Boss 34</span>
-                </div>
-
-                <!-- BOSS 35 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 35">
-                    <span>Nome do Boss 35</span>
-                </div>
-
-                <!-- BOSS 36 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 36">
-                    <span>Nome do Boss 36</span>
-                </div>
-
-                <!-- BOSS 37 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 37">
-                    <span>Nome do Boss 37</span>
-                </div>
-
-                <!-- BOSS 38 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 38">
-                    <span>Nome do Boss 38</span>
-                </div>
-
-                <!-- BOSS 39 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 39">
-                    <span>Nome do Boss 39</span>
-                </div>
-
-                <!-- BOSS 40 -->
-                <div class="boss-card">
-                    <img src="COLE_O_LINK_AQUI" alt="Boss 40">
-                    <span>Nome do Boss 40</span>
-                </div>
-
+                <!-- Você pode continuar copiando e colando os blocos aqui para chegar até o boss 40 -->
             </div>
-        </section>
+        </div>
 
         <!-- ================= GUILDAS ================= -->
-        <section id="guildas">
+        <div id="guildas" class="aba-conteudo">
             <h2>🛡️ GUILDAS</h2>
             <p>Existem 5 guildas. Você pode entrar em todas, mas apenas uma pode ser a <strong>Primária</strong> (para ranks altos).</p>
 
-          
+            <table>
+                <tr><th>Guilda</th><th>Como Entrar</th><th>Método de XP</th></tr>
+                <tr><td>Elite Knights</td><td>Complete 2 quests iniciais e fale com Kyle.</td><td>Bosses em grupo.</td></tr>
+                <tr><td>Eggroost</td><td>Quest "Eggy Antics" com Marometro.</td><td>Variado.</td></tr>
+                <tr><td>Chaos Cultists</td><td>Quest "Innocuous Induction" com Rafaes.</td><td>Fechar Chaos Rifts.</td></tr>
+                <tr><td>Kai Legion</td><td>Derrote Kai Lazurai e fale com ele.</td><td>Duelos PvP.</td></tr>
+                <tr><td>Post-Pescatarian</td><td>Entregue a Onyx Bowl e fale com La Tene.</td><td>Pescar.</td></tr>
+            </table>
+            <p><strong>Ranks:</strong> Novice → Apprentice (2.5k) → Journeyman (10k) → Master (25k) → Legend (75k).</p>
+        </div>
+
+        <!-- ================= MONTARIAS ================= -->
+        <div id="montarias" class="aba-conteudo">
+            <h2>🐻 MONTARIAS</h2>
+            <p>Use flautas para invocar criaturas que facilitam sua viagem.</p>
+
+            <table>
+                <tr><th>Montaria</th><th>Item</th><th>Como Obter</th><th>Atributos</th></tr>
+                <tr>
+                    <td>Urso Polar</td>
+                    <td>Bear Flute</td>
+                    <td>Drop do Polar Bear</td>
+                    <td>Rápido, ataca com Força.</td>
+                </tr>
+                <tr>
+                    <td>Bushwalker</td>
+                    <td>Icy Flute</td>
+                    <td>Drop do Bushwalker</td>
+                    <td>Lento, pula alto.</td>
+                </tr>
+                <tr>
+                    <td>Sandpod</td>
+                    <td>Sandy Flute</td>
+                    <td>Drop do Sandpod</td>
+                    <td>Médio, dois lugares.</td>
+                </tr>
+            </table>
+            <div class="image-box">
+                [ESPAÇO PARA IMAGEM DO URSO POLAR MONTARIA]
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SCRIPT DAS ABAS -->
+    <script>
+        function mudarAba(idAba, botaoClicado) {
+            // 1. Esconde todas as abas
+            var abas = document.getElementsByClassName('aba-conteudo');
+            for (var i = 0; i < abas.length; i++) {
+                abas[i].classList.remove('ativa');
+            }
+
+            // 2. Remove a classe 'active' de todos os botões
+            var botoes = document.querySelectorAll('nav button');
+            for (var i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove('active');
+            }
+
+            // 3. Mostra a aba clicada e ativa o botão
+            document.getElementById(idAba).classList.add('ativa');
+            if(botaoClicado) {
+                botaoClicado.classList.add('active');
+            }
+            
+            // 4. Rola a página para o topo do livro suavemente
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
